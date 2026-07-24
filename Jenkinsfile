@@ -3,11 +3,14 @@ pipeline {
     stages {
         stage('build') {
             steps {
-                echo "Welcome to TechPro Education IT Bootcamp!"
-                sh 'echo using shell within Jenkinsfile'
-                echo 'not using shell in the Jenkinsfile'
-                sh 'ls'
-                sh 'pwd'
+                echo 'Compiling the java source code'
+                sh 'javac Hello.java'
+            }
+        }
+        stage('run') {
+            steps {
+                echo 'Running the compiled java code.'
+                sh 'java Hello'
             }
         }
     }
